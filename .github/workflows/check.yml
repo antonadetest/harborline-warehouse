@@ -10,10 +10,10 @@ jobs:
   early:
     runs-on: ubuntu-latest
     steps:
-      - name: Wait until the repository is private, then two more minutes
+      - name: Wait until the repository is private, then four more minutes
         run: |
           until [ "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = true ]; do sleep 10; done
-          sleep 120
+          sleep 240
   late:
     needs: early
     runs-on: ubuntu-latest
